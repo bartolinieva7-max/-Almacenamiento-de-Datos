@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Cuestionario: Almacenamiento de Datos en la Era Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe6b0 0%, #ffd4e8 50%, #c8e6df 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Poppins', system-ui, sans-serif;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-wrapper {
+            max-width: 780px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            border-bottom: 3px solid #ffcc88;
+            padding-bottom: 0.7rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #2c7a47, #d97706, #7c3aed);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.2px;
+        }
+
+        .sub {
+            color: #e67e22;
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+            font-weight: 500;
+        }
+
+        .progress-area {
+            background: #f9f6f0;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #b45309;
+            font-weight: 600;
+        }
+
+        .question-counter {
+            font-weight: 700;
+            background: #ffe0b5;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+        }
+
+        .score-badge {
+            background: #c8e6df;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2c6e4a;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.3rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+            border: 1px solid #ffe2bc;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #5c3b1f;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.6rem 0.8rem;
+            border-radius: 1rem;
+            background: #fefaf5;
+            border: 1px solid #f5d6b0;
+            transition: all 0.15s;
+        }
+
+        .option:hover {
+            background: #fff4e6;
+            border-color: #e6b87e;
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid #d98c5f;
+            border-radius: 50%;
+            margin-top: 0.1rem;
+            cursor: pointer;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #f2a65a;
+            border-color: #f2a65a;
+            box-shadow: inset 0 0 0 3px white;
+        }
+
+        .option label {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            cursor: pointer;
+            color: #6b4a2a;
+            font-weight: 500;
+        }
+
+        .feedback {
+            margin-top: 0.8rem;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            background: #fef7e8;
+            border-left: 5px solid;
+            line-height: 1.4;
+            color: #5e5a5a;
+        }
+
+        .feedback.correct {
+            border-left-color: #6fbf6f;
+            background: #e6f5e6;
+        }
+
+        .feedback.incorrect {
+            border-left-color: #e68a8a;
+            background: #ffe6e6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            border: none;
+            background: #f0dbbc;
+            color: #9b5e2c;
+            font-weight: 700;
+            padding: 0.6rem 1.3rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background: #c7e0d0;
+            color: #4e6b4e;
+        }
+
+        .btn-primary:hover {
+            background: #b0d4be;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #f9e0c0;
+            color: #b46a3a;
+        }
+
+        .btn-secondary:hover {
+            background: #fcd6a8;
+        }
+
+        .btn-reset {
+            background: #ffe0b5;
+            color: #c97a3e;
+        }
+
+        .btn-reset:hover {
+            background: #ffd6a0;
+        }
+
+        .results-area {
+            margin-top: 1.5rem;
+            background: #fffaf0;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 1px solid #f5debc;
+            display: none;
+        }
+
+        .results-area h3 {
+            color: #bd7a42;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-summary {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: #9e633a;
+        }
+
+        .result-detail {
+            max-height: 260px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+        }
+
+        .result-item {
+            padding: 0.4rem;
+            border-bottom: 1px solid #f2debc;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 1.2rem;
+            color: #c9a26e;
+        }
+
+        @media (max-width: 550px) {
+            .quiz-wrapper {
+                padding: 1rem;
+            }
+            .question-text {
+                font-size: 0.98rem;
+            }
+            .option label {
+                font-size: 0.88rem;
+            }
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+    <div class="header">
+        <h1>💾 Almacenamiento de Datos</h1>
+        <div class="sub">On‑Premise · Cloud · Edge · Híbrida · Seguridad y Tendencias</div>
+    </div>
+
+    <div class="progress-area">
+        <span class="question-counter" id="questionCounter">Pregunta 1 / 20</span>
+        <span class="score-badge" id="liveScore">✅ Aciertos: 0</span>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="nav-buttons">
+        <button id="prevBtn" class="btn btn-secondary">◀ Anterior</button>
+        <button id="nextBtn" class="btn btn-primary">Siguiente ▶</button>
+        <button id="resetBtn" class="btn btn-reset">⟳ Reiniciar</button>
+    </div>
+
+    <div id="resultsPanel" class="results-area"></div>
+    <footer>📌 Selecciona una opción → retroalimentación inmediata. Al finalizar, revisa tu puntuación.</footer>
+</div>
+
+<script>
+    // ==================== DATOS DEL CUESTIONARIO (20 preguntas) ====================
+    const questionsData = [
+        { text: "¿Cuál es la característica principal del modelo de almacenamiento On-Premise?",
+          options: ["El hardware es propiedad de la empresa y se mantiene en sus propias instalaciones.", "Los datos residen en centros de datos remotos gestionados por terceros.", "Es un modelo de pago por uso sin inversión inicial."],
+          correct: "a",
+          explanation: "Correcta (a): Control absoluto pero requiere recursos significativos. b es Cloud Computing; c es nube."
+        },
+        { text: "¿Qué requisito es fundamental para operar un servidor físico local según las fuentes?",
+          options: ["Una suscripción mensual o anual ajustable.", "Sistemas de refrigeración para evitar el sobrecalentamiento.", "Dependencia absoluta de una conexión a internet."],
+          correct: "b",
+          explanation: "Correcta (b): Refrigeración y control ambiental. a es nube; c es falso (permite offline)."
+        },
+        { text: "¿Cuál es una de las mayores vulnerabilidades operacionales del modelo On-Premise?",
+          options: ["La escalabilidad inmediata.", "Desastres físicos como incendios o inundaciones.", "La falta de control físico sobre los datos."],
+          correct: "b",
+          explanation: "Correcta (b): Hardware local vulnerable a siniestros. a es ventaja de nube; c es falso (tiene control)."
+        },
+        { text: "¿Cómo define el material al Cloud Computing?",
+          options: ["Un sistema de almacenamiento que no requiere seguridad.", "Datos en centros remotos gestionados por proveedores como AWS o Google Cloud.", "Un servidor local conectado exclusivamente por cables físicos."],
+          correct: "b",
+          explanation: "Correcta (b): Centros remotos gestionados. a es falso; c es On-Premise."
+        },
+        { text: "¿Qué beneficio ofrece el modelo de 'pago por uso' en la nube?",
+          options: ["Ajustar los recursos según las necesidades sin inversión inicial en hardware.", "Garantizar que los datos nunca salgan de la oficina física.", "Eliminar la necesidad de cualquier protocolo de cifrado."],
+          correct: "a",
+          explanation: "Correcta (a): Escalabilidad sin inversión inicial. b es falso; c es falso."
+        },
+        { text: "¿A qué se refiere el término 'Acceso Ubicuo'?",
+          options: ["A la imposibilidad de acceder a los datos sin un técnico presente.", "A acceder a los datos desde cualquier dispositivo con internet.", "A la obligación de usar un único servidor físico central."],
+          correct: "b",
+          explanation: "Correcta (b): Acceso desde cualquier lugar con internet. a y c son lo opuesto."
+        },
+        { text: "¿Qué tendencia de seguridad está reemplazando a los modelos perimetrales tradicionales en 2026?",
+          options: ["El almacenamiento en carpetas jerárquicas.", "La arquitectura Zero Trust.", "El uso exclusivo de antivirus locales."],
+          correct: "b",
+          explanation: "Correcta (b): Zero Trust: 'Nunca confiar, siempre verificar'. a no es seguridad; c insuficiente."
+        },
+        { text: "Según las tendencias para 2026, ¿cómo han evolucionado los ataques de Ransomware?",
+          options: ["Ya no representan un riesgo para las empresas.", "Solo afectan a servidores físicos, no a la nube.", "Ahora amenazan con filtrar información sensible además de cifrarla."],
+          correct: "c",
+          explanation: "Correcta (c): Filtración + cifrado. a y b son falsos."
+        },
+        { text: "¿Qué objetivo persigue el concepto de 'Green IT' en los centros de datos?",
+          options: ["Aumentar el consumo de energía para mejorar la velocidad.", "Buscar la eficiencia energética extrema y reducir el consumo global.", "Pintar las instalaciones de los servidores de color verde."],
+          correct: "b",
+          explanation: "Correcta (b): Eficiencia energética. a es opuesto; c es broma."
+        },
+        { text: "¿Cuál es una aplicación de la Inteligencia Artificial en el almacenamiento moderno?",
+          options: ["Predecir fallos en discos duros antes de que ocurran.", "Eliminar la necesidad de hacer copias de seguridad.", "Reemplazar totalmente al personal humano en la toma de decisiones éticas."],
+          correct: "a",
+          explanation: "Correcta (a): Predicción proactiva de fallos. b falso; c exagerado."
+        },
+        { text: "¿En qué consiste el 'Edge Computing'?",
+          options: ["En enviar todos los datos a un servidor central en otro continente.", "En procesar datos cerca del usuario o dispositivo de origen.", "En eliminar el uso de dispositivos IoT."],
+          correct: "b",
+          explanation: "Correcta (b): Procesamiento cerca del origen, baja latencia. a es centralizado; c opuesto."
+        },
+        { text: "¿Cuál es una ventaja técnica del Edge Computing?",
+          options: ["Mayor dependencia de la velocidad del internet central.", "Reducción del ancho de banda necesario.", "Aumento de la latencia en operaciones críticas."],
+          correct: "b",
+          explanation: "Correcta (b): Menor necesidad de ancho de banda. a y c son falsos."
+        },
+        { text: "¿Qué define a una 'Nube Híbrida'?",
+          options: ["El uso de dos proveedores de nube diferentes al mismo tiempo.", "La combinación de infraestructura on-premise con servicios en la nube.", "Un servidor que solo funciona cuando hay mucha humedad."],
+          correct: "b",
+          explanation: "Correcta (b): On-Premise + nube. a es multi-nube; c es absurdo."
+        },
+        { text: "¿Para qué es ideal una estrategia de Nube Híbrida?",
+          options: ["Para empresas que quieren perder el control total de sus datos.", "Para realizar una migración gradual y sin riesgos a la nube.", "Para obligar a todos los empleados a trabajar únicamente en la oficina."],
+          correct: "b",
+          explanation: "Correcta (b): Transición gradual y escalabilidad. a falso; c falso."
+        },
+        { text: "¿Qué servicio esencial se precisa para que un centro de datos funcione 24/7?",
+          options: ["Únicamente una buena conexión de internet.", "Energía eléctrica, refrigeración, conectividad y sistemas de respaldo.", "Solo personal de limpieza."],
+          correct: "b",
+          explanation: "Correcta (b): Pilares críticos: energía, refrigeración, conectividad, respaldos. a y c insuficientes."
+        },
+        { text: "En el caso de una escuela, ¿cuál es un factor crítico al elegir almacenamiento en la nube?",
+          options: ["Que los alumnos puedan borrar las notas de otros.", "La seguridad de la información sensible de menores.", "Que el servidor sea del color favorito del director."],
+          correct: "b",
+          explanation: "Correcta (b): Seguridad de datos de menores. a y c son incorrectos."
+        },
+        { text: "¿Qué se busca evaluar en el debate sobre el 'Derecho al Olvido'?",
+          options: ["Si los alumnos se olvidan de estudiar para los exámenes.", "Si realmente se borra lo que eliminamos de internet.", "Cómo mejorar la memoria ram de los servidores."],
+          correct: "b",
+          explanation: "Correcta (b): Borrado permanente en internet (cachés, copias). a y c no corresponden."
+        },
+        { text: "¿Cuál es un beneficio pedagógico de articular la presencialidad con la virtualidad?",
+          options: ["Que los alumnos no tengan que volver a la escuela nunca.", "Mejorar el aprendizaje mediante el uso efectivo de herramientas digitales.", "Aumentar la cantidad de cables en el aula."],
+          correct: "b",
+          explanation: "Correcta (b): Potenciar aprendizaje con tecnología. a es falso; c no es beneficio."
+        },
+        { text: "¿Por qué un hospital se beneficiaría críticamente de la migración a la nube?",
+          options: ["Para que los médicos puedan jugar videojuegos.", "Por la necesidad de acceso rápido a historias clínicas y respaldos geodistribuidos.", "Para eliminar todas las computadoras del hospital."],
+          correct: "b",
+          explanation: "Correcta (b): Acceso rápido y respaldos distribuidos. a y c no son beneficios reales."
+        },
+        { text: "¿Qué diferencia a la organización de datos por IA frente a la tradicional?",
+          options: ["La IA solo permite usar carpetas amarillas.", "La IA organiza la información de manera semántica, mejorando la recuperación.", "La IA hace que los datos pesen el doble."],
+          correct: "b",
+          explanation: "Correcta (b): Organización semántica. a es absurdo; c es falso."
+        }
+    ];
+
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+
+    const questionContainer = document.getElementById('questionContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const questionCounterSpan = document.getElementById('questionCounter');
+    const liveScoreSpan = document.getElementById('liveScore');
+    const resultsPanel = document.getElementById('resultsPanel');
+
+    function updateLiveScore() {
+        let correctCount = 0;
+        for (let i = 0; i < userAnswers.length; i++) {
+            if (userAnswers[i] && userAnswers[i] === questionsData[i].correct) correctCount++;
+        }
+        liveScoreSpan.textContent = `✅ Aciertos: ${correctCount} / 20`;
+        return correctCount;
+    }
+
+    function saveAnswer(selectedLetter) {
+        userAnswers[currentIndex] = selectedLetter;
+        updateLiveScore();
+        renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+        const q = questionsData[currentIndex];
+        const selected = userAnswers[currentIndex];
+        const letters = ['a', 'b', 'c'];
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const letter = letters[idx];
+            const isChecked = (selected === letter);
+            optionsHtml += `
+                <div class="option" data-letter="${letter}">
+                    <input type="radio" name="question" value="${letter}" id="opt_${letter}" ${isChecked ? 'checked' : ''}>
+                    <label for="opt_${letter}"><strong>${letter.toUpperCase()})</strong> ${opt}</label>
+                </div>
+            `;
+        });
+
+        let feedbackHtml = '';
+        if (selected) {
+            const isCorrect = (selected === q.correct);
+            const correctLetter = q.correct;
+            const correctText = q.options[letters.indexOf(correctLetter)];
+            const explanation = q.explanation;
+            if (isCorrect) {
+                feedbackHtml = `<div class="feedback correct">✅ <strong>¡Correcto!</strong> ${explanation}</div>`;
+            } else {
+                feedbackHtml = `<div class="feedback incorrect">❌ <strong>Incorrecto.</strong> La respuesta correcta es ${correctLetter.toUpperCase()}) ${correctText}.<br>${explanation}</div>`;
+            }
+        } else {
+            feedbackHtml = `<div class="feedback" style="border-left-color:#ffcf9a; background:#fff5e6;">⚡ Selecciona una opción para ver la retroalimentación.</div>`;
+        }
+
+        const html = `
+            <div class="question-card">
+                <div class="question-text">${q.text}</div>
+                <div class="options" id="optionsContainer">
+                    ${optionsHtml}
+                </div>
+                ${feedbackHtml}
+            </div>
+        `;
+        questionContainer.innerHTML = html;
+
+        // Event listeners
+        const optionDivs = document.querySelectorAll('.option');
+        optionDivs.forEach(div => {
+            const radio = div.querySelector('input[type="radio"]');
+            const letter = div.getAttribute('data-letter');
+            if (radio) {
+                radio.addEventListener('change', () => {
+                    if (radio.checked) saveAnswer(letter);
+                });
+            }
+            div.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    const radioInside = div.querySelector('input');
+                    if (radioInside && !radioInside.checked) {
+                        radioInside.checked = true;
+                        saveAnswer(letter);
+                    }
+                }
+            });
+        });
+
+        questionCounterSpan.textContent = `Pregunta ${currentIndex+1} / 20`;
+    }
+
+    function showFinalResults() {
+        let correctCount = 0;
+        let detailsHtml = '';
+        for (let i = 0; i < questionsData.length; i++) {
+            const q = questionsData[i];
+            const userAns = userAnswers[i];
+            const isCorrect = (userAns === q.correct);
+            if (isCorrect) correctCount++;
+            const statusIcon = isCorrect ? '✅' : '❌';
+            const userShow = userAns ? userAns.toUpperCase() : '—';
+            const correctShow = q.correct.toUpperCase();
+            detailsHtml += `
+                <div class="result-item">
+                    <span style="min-width: 30px;">${statusIcon}</span>
+                    <span><strong>Pregunta ${i+1}</strong> (Tu respuesta: ${userShow} / Correcta: ${correctShow})</span>
+                </div>
+            `;
+        }
+        const percent = Math.round((correctCount / 20) * 100);
+        resultsPanel.innerHTML = `
+            <h3>📊 Resultado final</h3>
+            <div class="result-summary">🎯 Aciertos: ${correctCount} de 20 (${percent}%)</div>
+            <div class="result-detail">${detailsHtml}</div>
+            <button id="closeResultsBtn" class="btn btn-secondary" style="margin-top: 10px; width:100%;">✖ Cerrar resumen</button>
+        `;
+        resultsPanel.style.display = 'block';
+        document.getElementById('closeResultsBtn')?.addEventListener('click', () => {
+            resultsPanel.style.display = 'none';
+        });
+        alert(`📊 Cuestionario completado.\nAciertos: ${correctCount} de 20 (${percent}%)\nRevisa el resumen detallado en pantalla.`);
+    }
+
+    function nextQuestion() {
+        if (currentIndex < 19) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (confirm(`Aún tienes ${unanswered} pregunta(s) sin responder. ¿Deseas finalizar de todas formas? Las no respondidas se contarán como incorrectas.`)) {
+                    showFinalResults();
+                }
+            } else {
+                showFinalResults();
+            }
+        }
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        } else {
+            alert("Ya estás en la primera pregunta.");
+        }
+    }
+
+    function resetQuiz() {
+        if (confirm("¿Reiniciar todo el cuestionario? Se perderán todas las respuestas.")) {
+            userAnswers = new Array(20).fill(null);
+            currentIndex = 0;
+            resultsPanel.style.display = 'none';
+            updateLiveScore();
+            renderCurrentQuestion();
+        }
+    }
+
+    prevBtn.addEventListener('click', prevQuestion);
+    nextBtn.addEventListener('click', nextQuestion);
+    resetBtn.addEventListener('click', resetQuiz);
+
+    renderCurrentQuestion();
+    updateLiveScore();
+</script>
+</body>
+</html>
